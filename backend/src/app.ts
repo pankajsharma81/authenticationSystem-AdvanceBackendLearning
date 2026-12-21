@@ -5,8 +5,12 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env.config.js";
 import { AppError } from "./utils/common/errors/app-error.js";
 import { globalErrorHandler } from "./middlewares/error.middleware.js";
+import { pinoHttp } from "pino-http";
+import { logger } from "./config/logger.js";
 
 const app = express();
+
+app.use(pinoHttp({logger}))
 
 app.use(helmet());
 app.use(
