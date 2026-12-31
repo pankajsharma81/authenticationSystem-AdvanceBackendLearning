@@ -29,7 +29,7 @@ app.get("/health-check", (_req, res) => {
     })
 })
 
-app.use((req,res,next) => {
+app.use((req,_res,next) => {
     next(new AppError(`cannot find ${req.originalUrl} on this server`, 404))
 });
 
